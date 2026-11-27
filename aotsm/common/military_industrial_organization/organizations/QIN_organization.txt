@@ -1,0 +1,405 @@
+# Qing military industrial organizations
+
+QIN_mio_state_arms_workshops = {
+
+	include = generic_support_equipment_organization
+
+	initial_trait = {
+		name = QIN_mio_initial_trait_support_equipment_designer
+	}
+
+	allowed = {
+		tag = QIN
+	}
+}
+
+QIN_mio_guangdong_artillery_works = {
+
+	include = generic_artillery_organization
+
+	initial_trait = {
+		name = QIN_mio_initial_trait_artillery_designer
+	}
+
+	allowed = {
+		tag = QIN
+	}
+
+	equipment_type = {
+		artillery_equipment
+		anti_tank_equipment
+		anti_air_equipment
+	}
+
+	research_categories = {
+		mio_cat_artillery
+		cat_anti_tank
+		cat_anti_air
+	}
+
+	override_trait = {
+		token = generic_mio_trait_advanced_trajectory_calculations
+		limit_to_equipment_type = { artillery_equipment }
+	}
+
+	override_trait = {
+		token = generic_mio_trait_big_guns
+		limit_to_equipment_type = { artillery_equipment }
+	}
+
+	override_trait = {
+		token = generic_mio_trait_super_charges
+		limit_to_equipment_type = { artillery_equipment }
+	}
+}
+
+QIN_mio_fujian_shipbuilding_administration = {
+
+	include = generic_escort_ship_organization
+
+	allowed = {
+		tag = QIN
+	}
+}
+
+QIN_mio_pan_shipbuilding_house = {
+
+	include = generic_battle_line_ship_organization
+
+	allowed = {
+		tag = QIN
+	}
+
+	equipment_type = { capital_ship }
+
+	research_categories = { mio_cat_tech_all_capital_ship_and_modules }
+}
+
+QIN_mio_tangshan_railway_workshops = {
+	icon = GFX_idea_generic_build_infrastructure
+
+	allowed = {
+		tag = QIN
+	}
+
+	equipment_type = {
+		train_equipment
+		support_equipment
+	}
+	research_categories = { train_tech }
+
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 4
+	}
+
+	initial_trait = {
+		name = QIN_mio_initial_trait_train_designer
+		limit_to_equipment_type = {
+			train_equipment
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_material_improvements
+		name = generic_mio_trait_material_improvements
+		icon = GFX_generic_mio_trait_icon_armor_value
+
+		position = { x=3 y=0 }
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_joint_stock_scheme
+		name = generic_mio_trait_joint_stock_scheme
+		icon = GFX_generic_mio_department_icon_facilities
+
+		position = { x=5 y=0 }
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.20
+		}
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.02
+		}
+	}
+
+	trait = {
+		token = generic_rapid_production_upscaling
+		name = generic_rapid_production_upscaling
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_trait_joint_stock_scheme
+
+		limit_to_equipment_type = { train_equipment }
+
+		all_parents = { generic_mio_trait_joint_stock_scheme }
+
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.05
+			military_industrial_organization_size_up_requirement = -0.25
+		}
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.03
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_improved_axle_fitting
+		name = generic_mio_trait_improved_axle_fitting
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_trait_material_improvements
+
+		limit_to_equipment_type = { train_equipment }
+
+		any_parent = { generic_mio_trait_material_improvements generic_mio_trait_joint_stock_scheme }
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+			production_resource_penalty_factor = -0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_ugly_ducklings
+		name = generic_mio_trait_ugly_ducklings
+		icon = GFX_military_industrial_organization_train_equipment
+
+		position = { x=-1 y=1 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		all_parents = { generic_mio_trait_improved_axle_fitting }
+
+		mutually_exclusive = { generic_mio_trait_armor_plating }
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_cost_factor = -0.05
+			production_resource_penalty_factor = -0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_armor_plating
+		name = generic_mio_trait_armor_plating
+		icon = GFX_generic_mio_trait_icon_defense
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		all_parents = { generic_mio_trait_improved_axle_fitting }
+
+		mutually_exclusive = { generic_mio_trait_ugly_ducklings }
+
+		limit_to_equipment_type = { train_equipment }
+
+		equipment_bonus = {
+			armor_value = 0.10
+		}
+
+		production_bonus = {
+			production_resource_penalty_factor = 0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_quick_design_turnarounds
+		name = generic_mio_trait_quick_design_turnarounds
+		icon = GFX_generic_mio_trait_icon_conversion_speed
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		any_parent = { generic_mio_trait_armor_plating generic_mio_trait_ugly_ducklings }
+
+		limit_to_equipment_type = { train_equipment }
+
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -1
+			military_industrial_organization_design_team_change_cost = -1
+		}
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_salavage_destoryed_locomotives
+		name = generic_mio_trait_salavage_destoryed_locomotives
+		icon = GFX_generic_mio_trait_icon_resources
+
+		position = { x=-1 y=3 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		limit_to_equipment_type = { train_equipment }
+
+		all_parents = { generic_mio_trait_quick_design_turnarounds }
+
+		production_bonus = {
+			production_resource_need_factor = -0.25
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_train_production_at_scale
+		name = generic_mio_trait_train_production_at_scale
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		limit_to_equipment_type = { train_equipment }
+
+		position = { x=0 y=3 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		all_parents = { generic_mio_trait_quick_design_turnarounds }
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_machine_assembly
+		name = generic_mio_trait_machine_assembly
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+
+		position = { x=1 y=3 }
+		relative_position_id = generic_mio_trait_improved_axle_fitting
+
+		all_parents = { generic_mio_trait_quick_design_turnarounds }
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_standard_gauges
+		name = QIN_mio_tangshan_standard_gauges
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 1 y = 0 }
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.03
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_interchangeable_parts
+		name = QIN_mio_tangshan_interchangeable_parts
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 1 y = 1 }
+
+		all_parents = {
+			QIN_mio_tangshan_standard_gauges
+			generic_mio_trait_material_improvements
+		}
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_cost_factor = -0.03
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_wheelset_workshop
+		name = QIN_mio_tangshan_wheelset_workshop
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 1 y = 2 }
+
+		all_parents = {
+			QIN_mio_tangshan_interchangeable_parts
+			generic_mio_trait_improved_axle_fitting
+		}
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.03
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_boiler_test_shop
+		name = QIN_mio_tangshan_boiler_test_shop
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 7 y = 0 }
+
+		limit_to_equipment_type = { train_equipment }
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_pneumatic_brakes
+		name = QIN_mio_tangshan_pneumatic_brakes
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 7 y = 1 }
+
+		all_parents = {
+			QIN_mio_tangshan_boiler_test_shop
+		}
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.03
+		}
+	}
+
+	trait = {
+		token = QIN_mio_tangshan_steam_test_stand
+		name = QIN_mio_tangshan_steam_test_stand
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+
+		position = { x = 7 y = 2 }
+
+		all_parents = {
+			QIN_mio_tangshan_pneumatic_brakes
+			generic_rapid_production_upscaling
+		}
+
+		limit_to_equipment_type = { train_equipment }
+
+		production_bonus = {
+			production_efficiency_gain_factor = 0.03
+		}
+	}
+}
