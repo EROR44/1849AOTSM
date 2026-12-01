@@ -246,7 +246,7 @@ PRU_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = motorized
-		value = 35 
+		value = 35
 	}
 
 	ai_strategy = {
@@ -258,13 +258,13 @@ PRU_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 45 
+		value = 35
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 50
+		value = 70
 	}
 
 	ai_strategy = {
@@ -613,14 +613,18 @@ PRU_armored_production = {
 		date > 1849.1.1
 		ai_wants_divisions > 1
 	}
-	abort = {
-		ai_wants_divisions < 90 
-	}
+	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 30
+		value = 20
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 20
 	}
 }
 
@@ -662,22 +666,25 @@ PRU_stockpile_less_early_game = {
 	}
 }
 
-
 PRU_highered_armored_production = {
 	allowed = {
 		original_tag = PRU
 	}
 	enable = {
-		num_of_military_factories > 19
+		num_of_military_factories > 109
 	}
-	abort = {
-		num_of_military_factories < 110
-	}
+	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 20
+		value = 10
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 10
 	}
 }
 
@@ -743,40 +750,6 @@ PRU_super_boost_light_for_med_armor = {
 		type = template_prio
 		id = motorized
 		value = 200
-	}
-}
-
-PRU_super_boost_light_for_modern_armor = {
-	allowed = {
-		original_tag = PRU
-	}
-	enable = {
-		OR = {
-			has_tech = main_battle_tank
-		}
-		NOT = { has_template_ai_majority_unit = modern_armor }
-	}
-
-	abort = {
-		has_template_ai_majority_unit = modern_armor
-	}
-
-	ai_strategy = {
-		type = land_xp_spend_priority
-		id = division_template
-		value = 100
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = medium_armor
-		value = 100
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = modern_armor
-		value = 150
 	}
 }
 

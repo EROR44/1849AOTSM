@@ -67,9 +67,6 @@ armored_PRU = {
 			}
 		}
 		
-		replace_at_match = 0.4
-		replace_with = modern_armor_default_PRU
-		target_min_match = 0.5
 	}
 
 	medium_armor_default_PRU = {
@@ -83,9 +80,7 @@ armored_PRU = {
 					has_tech = basic_medium_tank
 					has_tech = basic_medium_tank_chassis
 				}
-				NOT = {
-					has_tech = main_battle_tank
-				}
+
 			}
 		}
 
@@ -120,9 +115,7 @@ armored_PRU = {
 					has_tech = basic_medium_tank
 					has_tech = basic_medium_tank_chassis
 				}
-				NOT = {
-					has_tech = main_battle_tank
-				}
+
 				#has_equipment = { light_tank_chassis < 50 }
 				#has_equipment = { medium_tank_chassis > 25 }
 			}
@@ -161,13 +154,10 @@ armored_PRU = {
 					has_tech = improved_medium_tank
 					has_tech = improved_medium_tank_chassis
 				}
-				NOT = {
-					has_tech = main_battle_tank
-				}
+
 				#has_equipment = { armored_car_equipment > 25 }
 			}
 		}
-		
 
 		target_template = {
 			
@@ -185,40 +175,8 @@ armored_PRU = {
 			}
 		}
 		
-		replace_at_match = 0.95
-		replace_with = modern_armor_default_PRU
-		target_min_match = 0.5
 	}
 
-	modern_armor_default_PRU = {
-
-		upgrade_prio = {
-			base = 2
-
-			modifier = {
-				factor = 15
-				OR = {
-					has_tech = main_battle_tank
-				}
-			}
-		}
-
-		target_template = {
-			
-			support = {
-				engineer = 1
-				light_tank_recon = 1
-				artillery = 1
-				maintenance_company = 1
-				logistics_company = 1
-			}
-			
-			regiments = {
-				modern_armor = 8
-				mechanized = 8
-			}
-		}
-	}
 }
 
 garrison_PRU = {
@@ -325,17 +283,25 @@ infantry_PRU = {
 		upgrade_prio = {
 			base = 6
 		}
-		
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-			
 			support = {
 				engineer = 1
-				anti_air = 1
-				artillery = 1
+				recon = 1
+				logistics_company = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 2
+			}
+
 			regiments = {
-				infantry = 6
+				infantry = 9
 				artillery_brigade = 2
 			}
 		}
@@ -346,29 +312,39 @@ infantry_PRU = {
 	}
 	
 	infantry_PRU_2 = {
-	
+
+		# Grow beyond the starting template after mobilization or the early-game buildup.
+		enable = {
+			date > 1851.6.15
+			has_war = yes
+
+		}
+
 		upgrade_prio = {
 			base = 6
-			
-			modifier = {
-				factor = 500
-				date > 1851.6.15
-			}
 		}
-		
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-			
 			support = {
 				engineer = 1
-				anti_air = 1
-				artillery = 1
 				recon = 1
+				logistics_company = 1
+				artillery = 1
 				field_hospital = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 3
+			}
+
 			regiments = {
 				infantry = 9
-				artillery_brigade = 4
+				artillery_brigade = 3
 			}
 		}
 	}
@@ -415,54 +391,6 @@ mountaineers_PRU = {
 			regiments = {
 				mountaineers = 8
 				artillery_brigade = 2
-			}
-		}
-	}
-}
-
-marines_PRU = {
-
-	available_for = {
-		PRU
-	}
-	
-	role =	marines
-	
-	upgrade_prio = {
-		base = 2
-
-		modifier = {
-			factor = 0
-			NOT = {
-				has_tech = marines
-			}
-		}
-	}
-
-	marine_default_PRU = {
-	
-		upgrade_prio = {
-			base = 2
-
-			modifier = {
-				factor = 1
-			}
-		}
-
-		target_template = {
-			
-			support = {
-				engineer = 1
-				artillery = 1
-				anti_tank = 1
-				logistics_company = 1
-				recon = 1
-			}
-			
-			regiments = {
-				marine = 9
-				artillery_brigade = 2
-				
 			}
 		}
 	}
@@ -572,7 +500,7 @@ anti_armor_PRU = {
 		}
 		
 		replace_at_match = 0.4
-		replace_with = medium_armor_anti_armor_SOV
+		replace_with = medium_armor_anti_armor_PRU
 		target_min_match = 0.5
 	}
 	
@@ -653,3 +581,51 @@ anti_armor_PRU = {
 	#military_police
 	#light_sp_anti_air_brigade
 	#light_sp_artillery_brigade
+
+marines_PRU = {
+
+	available_for = {
+		PRU
+	}
+
+	role =	marines
+
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = marines
+			}
+		}
+	}
+
+	marine_default_PRU = {
+
+		upgrade_prio = {
+			base = 2
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_tank = 1
+				logistics_company = 1
+				recon = 1
+			}
+
+			regiments = {
+				marine = 9
+				artillery_brigade = 2
+
+			}
+		}
+	}
+}

@@ -270,13 +270,13 @@ CBI_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 50
+		value = 25
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 50
+		value = 100
 	}
 
 	ai_strategy = {
@@ -428,7 +428,6 @@ CBI_unit_production = {
 		value = 1
 	}
 }
-
 
 CBI_area_priority = {
 	
@@ -608,12 +607,6 @@ prepare_for_great_war = {
 	}
 
 	ai_strategy = {
-		type = build_army
-		id = armor
-		value = 40
-	}
-	
-	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
 		value = 30 
@@ -657,7 +650,6 @@ britain_has_war_witch_germany = {
 	}
 	
 }
-
 
 britain_has_war_witch_scandinavy = {
 
@@ -898,4 +890,55 @@ ready_to_war = {
 		value = 100
 	}
 	
+}
+
+CBI_industrial_armored_production = {
+	allowed = {
+		original_tag = CBI
+	}
+	enable = {
+		num_of_military_factories > 79
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 10
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 10
+	}
+}
+
+CBI_enemy_armor_response = {
+	allowed = {
+		original_tag = CBI
+	}
+	enable = {
+		has_war = yes
+		any_enemy_country = {
+			# At least ten armored divisions in one current enemy's army.
+			has_army_size = {
+				size > 9
+				type = armor
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 20
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 20
+	}
 }

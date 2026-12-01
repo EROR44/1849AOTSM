@@ -268,25 +268,6 @@ FRR_anti_armor = {
 	}
 }
 
-FRR_armored_production = {
-	allowed = {
-		original_tag = FRR
-	}
-	enable = {
-		date > 1849.1.1
-		ai_wants_divisions > 1
-	}
-	abort = {
-		ai_wants_divisions < 90 
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = armor
-		value = 30
-	}
-}
-
 FRR_halt_light_armor_production_in_transitioning = {
 
 	allowed = {
@@ -336,25 +317,6 @@ FRR_anti_armor = {
 	}
 }
 
-FRR_armored_production = {
-	allowed = {
-		original_tag = FRR
-	}
-	enable = {
-		date > 1852.1.1
-		ai_wants_divisions > 1
-	}
-	abort = {
-		ai_wants_divisions < 90 
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = armor
-		value = 15
-	}
-}
-
 FRR_super_boost_light_for_med_armor = {
 	allowed = {
 		original_tag = FRR
@@ -395,8 +357,6 @@ FRR_super_boost_light_for_med_armor = {
 		value = 200
 	}
 }
-
-
 
 FRR_template_design = {
 	allowed = {
@@ -539,7 +499,7 @@ french_wants_coal = {
 FRR_unit_production = {
 
 	allowed = {
-		original_tag = RUS
+		original_tag = FRR
 	}
 	
 	enable = {
@@ -577,7 +537,7 @@ FRR_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = motorized
-		value = 35 
+		value = 35
 	}
 
 	ai_strategy = {
@@ -589,13 +549,13 @@ FRR_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 45 
+		value = 25
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 50
+		value = 80
 	}
 
 	ai_strategy = {
@@ -783,12 +743,6 @@ prepare_for_great_war = {
 	}
 
 	ai_strategy = {
-		type = build_army
-		id = armor
-		value = 20
-	}
-	
-	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
 		value = 30 
@@ -805,8 +759,7 @@ prepare_for_great_war = {
 		id = support_equipment
 		value = 30
 	}
-	
-	
+
 }
 
 #fronts_priority = {
@@ -842,7 +795,6 @@ prepare_for_great_war = {
 #		value = 600
 #	}
 #}
-
 
 invasion_in_algeria = {
 	allowed = {
@@ -1122,7 +1074,6 @@ FRR_template_design_1 = {
 		value = -50
 	}
 }
-
 
 FRR_template_design_2 = {
 	allowed = {
@@ -1553,7 +1504,6 @@ FRR_xp_upgrade_spending_land_after_1852 = {
 	}
 }
 
-
 FRR_gw_italy_front_control_strategy = {
 
 	allowed = {
@@ -1611,4 +1561,55 @@ FRR_never_help_pru = {
 		value = -1000
 	}	
 
+}
+
+FRR_armored_production = {
+	allowed = {
+		original_tag = FRR
+	}
+	enable = {
+		date > 1853.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 15
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 15
+	}
+}
+
+FRR_enemy_armor_response = {
+	allowed = {
+		original_tag = FRR
+	}
+	enable = {
+		has_war = yes
+		any_enemy_country = {
+			# At least ten armored divisions in one current enemy's army.
+			has_army_size = {
+				size > 9
+				type = armor
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 20
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 20
+	}
 }
