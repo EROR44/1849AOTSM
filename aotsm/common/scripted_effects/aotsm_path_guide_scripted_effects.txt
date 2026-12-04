@@ -20,6 +20,7 @@ aotsm_path_guide_refresh_paths_effect = {
 		set_variable = { aotsm_path_guide_path = 1 }
 		add_to_array = { aotsm_path_guide_path_entries = 1 }
 		add_to_array = { aotsm_path_guide_path_entries = 2 }
+		add_to_array = { aotsm_path_guide_path_entries = 5 }
 		add_to_array = { aotsm_path_guide_path_entries = 3 }
 		add_to_array = { aotsm_path_guide_path_entries = 4 }
 	}
@@ -27,8 +28,7 @@ aotsm_path_guide_refresh_paths_effect = {
 	else_if = {
 		limit = { check_variable = { aotsm_path_guide_country = 3 } }
 
-		set_variable = { aotsm_path_guide_path = 1 }
-		add_to_array = { aotsm_path_guide_path_entries = 1 }
+		set_variable = { aotsm_path_guide_path = 2 }
 		add_to_array = { aotsm_path_guide_path_entries = 2 }
 		add_to_array = { aotsm_path_guide_path_entries = 3 }
 		add_to_array = { aotsm_path_guide_path_entries = 4 }
@@ -64,6 +64,38 @@ aotsm_path_guide_refresh_paths_effect = {
 		add_to_array = { aotsm_path_guide_path_entries = 3 }
 		add_to_array = { aotsm_path_guide_path_entries = 4 }
 	}
+
+	else_if = {
+		limit = { check_variable = { aotsm_path_guide_country = 9 } }
+
+		set_variable = { aotsm_path_guide_path = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 2 }
+		add_to_array = { aotsm_path_guide_path_entries = 3 }
+		add_to_array = { aotsm_path_guide_path_entries = 4 }
+	}
+
+	else_if = {
+		limit = { check_variable = { aotsm_path_guide_country = 4 } }
+
+		set_variable = { aotsm_path_guide_path = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 2 }
+		add_to_array = { aotsm_path_guide_path_entries = 3 }
+		add_to_array = { aotsm_path_guide_path_entries = 4 }
+		add_to_array = { aotsm_path_guide_path_entries = 5 }
+	}
+
+	else_if = {
+		limit = { check_variable = { aotsm_path_guide_country = 5 } }
+
+		set_variable = { aotsm_path_guide_path = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 1 }
+		add_to_array = { aotsm_path_guide_path_entries = 2 }
+		add_to_array = { aotsm_path_guide_path_entries = 3 }
+	}
+
+	aotsm_path_guide_reset_instruction_scroll_effect = yes
 }
 
 aotsm_path_guide_select_current_country_effect = {
@@ -120,4 +152,15 @@ aotsm_path_guide_select_current_country_effect = {
 	}
 
 	aotsm_path_guide_refresh_paths_effect = yes
+}
+
+aotsm_path_guide_reset_instruction_scroll_effect = {
+	# A new list entry recreates the text box at the top, including text without a scrollbar.
+	clear_array = aotsm_path_guide_instruction_entries
+	add_to_variable = { aotsm_path_guide_instruction_refresh_num = 1 }
+	if = {
+		limit = { check_variable = { aotsm_path_guide_path > 0 } }
+
+		add_to_array = { aotsm_path_guide_instruction_entries = aotsm_path_guide_instruction_refresh_num }
+	}
 }

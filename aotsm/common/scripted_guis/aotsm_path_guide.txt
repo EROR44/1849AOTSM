@@ -17,16 +17,16 @@ scripted_gui = {
 					set_country_flag = aotsm_path_guide_open_flag
 					clear_array = aotsm_path_guide_country_entries
 					add_to_array = { aotsm_path_guide_country_entries = 0 }
-					add_to_array = { aotsm_path_guide_country_entries = 1 }
-					add_to_array = { aotsm_path_guide_country_entries = 2 }
-					add_to_array = { aotsm_path_guide_country_entries = 3 }
-					add_to_array = { aotsm_path_guide_country_entries = 4 }
 					add_to_array = { aotsm_path_guide_country_entries = 5 }
-					add_to_array = { aotsm_path_guide_country_entries = 7 }
+					add_to_array = { aotsm_path_guide_country_entries = 12 }
 					add_to_array = { aotsm_path_guide_country_entries = 8 }
 					add_to_array = { aotsm_path_guide_country_entries = 9 }
 					add_to_array = { aotsm_path_guide_country_entries = 11 }
-					add_to_array = { aotsm_path_guide_country_entries = 12 }
+					add_to_array = { aotsm_path_guide_country_entries = 1 }
+					add_to_array = { aotsm_path_guide_country_entries = 3 }
+					add_to_array = { aotsm_path_guide_country_entries = 2 }
+					add_to_array = { aotsm_path_guide_country_entries = 4 }
+					add_to_array = { aotsm_path_guide_country_entries = 7 }
 					aotsm_path_guide_select_current_country_effect = yes
 				}
 			}
@@ -53,6 +53,13 @@ scripted_gui = {
 				value = aotsm_path_guide_path_entry
 				change_scope = no
 				entry_container = "aotsm_path_guide_leader_entry_container"
+			}
+
+			aotsm_path_guide_instruction_grid = {
+				array = aotsm_path_guide_instruction_entries
+				value = aotsm_path_guide_instruction_entry
+				change_scope = no
+				entry_container = "aotsm_path_guide_instruction_entry_container"
 			}
 		}
 
@@ -91,13 +98,7 @@ scripted_gui = {
 				check_variable = { aotsm_path_guide_path > 0 }
 			}
 
-			aotsm_path_guide_pending_instructions_text_visible = {
-				NOT = { check_variable = { aotsm_path_guide_country = 2 } }
-				check_variable = { aotsm_path_guide_path > 0 }
-			}
-
-			aotsm_path_guide_instruction_text_visible = {
-				check_variable = { aotsm_path_guide_country = 2 }
+			aotsm_path_guide_instruction_grid_visible = {
 				check_variable = { aotsm_path_guide_path > 0 }
 			}
 
@@ -109,8 +110,20 @@ scripted_gui = {
 				check_variable = { aotsm_path_guide_path = 0 }
 			}
 
+			aotsm_path_guide_friedrich_iii_portrait_visible = {
+				check_variable = { aotsm_path_guide_country = 1 }
+				check_variable = { aotsm_path_guide_path = 5 }
+			}
+
 			aotsm_path_guide_portrait_visible = {
 				check_variable = { aotsm_path_guide_path > 0 }
+
+				NOT = {
+					AND = {
+						check_variable = { aotsm_path_guide_country = 1 }
+						check_variable = { aotsm_path_guide_path = 5 }
+					}
+				}
 			}
 		}
 
@@ -133,6 +146,7 @@ scripted_gui = {
 
 			aotsm_path_guide_leader_entry_button_click = {
 				set_variable = { aotsm_path_guide_path = aotsm_path_guide_path_entry }
+				aotsm_path_guide_reset_instruction_scroll_effect = yes
 			}
 
 		}
