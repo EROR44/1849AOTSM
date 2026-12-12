@@ -1,0 +1,154 @@
+scripted_gui = {
+	aotsm_path_guide_toggle = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "aotsm_path_guide_toggle_container"
+		ai_enabled = { always = no }
+
+		effects = {
+			aotsm_path_guide_toggle_click = {
+				if = {
+					limit = { has_country_flag = aotsm_path_guide_open_flag }
+
+					clr_country_flag = aotsm_path_guide_open_flag
+				}
+
+				else = {
+					set_country_flag = aotsm_path_guide_open_flag
+					clear_array = aotsm_path_guide_country_entries
+					add_to_array = { aotsm_path_guide_country_entries = 0 }
+					add_to_array = { aotsm_path_guide_country_entries = 5 }
+					add_to_array = { aotsm_path_guide_country_entries = 12 }
+					add_to_array = { aotsm_path_guide_country_entries = 8 }
+					add_to_array = { aotsm_path_guide_country_entries = 9 }
+					add_to_array = { aotsm_path_guide_country_entries = 11 }
+					add_to_array = { aotsm_path_guide_country_entries = 1 }
+					add_to_array = { aotsm_path_guide_country_entries = 3 }
+					add_to_array = { aotsm_path_guide_country_entries = 2 }
+					add_to_array = { aotsm_path_guide_country_entries = 4 }
+					add_to_array = { aotsm_path_guide_country_entries = 7 }
+					aotsm_path_guide_select_current_country_effect = yes
+				}
+			}
+		}
+	}
+
+	aotsm_path_guide = {
+		context_type = player_context
+		window_name = "aotsm_path_guide_window"
+		ai_enabled = { always = no }
+
+		visible = { has_country_flag = aotsm_path_guide_open_flag }
+
+		dynamic_lists = {
+			aotsm_path_guide_countries_grid = {
+				array = aotsm_path_guide_country_entries
+				value = aotsm_path_guide_country_entry
+				change_scope = no
+				entry_container = "aotsm_path_guide_country_entry_container"
+			}
+
+			aotsm_path_guide_leaders_grid = {
+				array = aotsm_path_guide_path_entries
+				value = aotsm_path_guide_path_entry
+				change_scope = no
+				entry_container = "aotsm_path_guide_leader_entry_container"
+			}
+
+			aotsm_path_guide_instruction_grid = {
+				array = aotsm_path_guide_instruction_entries
+				value = aotsm_path_guide_instruction_entry
+				change_scope = no
+				entry_container = "aotsm_path_guide_instruction_entry_container"
+			}
+		}
+
+		properties = {
+			aotsm_path_guide_portrait = { image = "[aotsm_path_guide_portrait_t]" }
+
+			aotsm_path_guide_country_flag_icon = { image = "[aotsm_path_guide_flag_t]" }
+		}
+
+		triggers = {
+			aotsm_path_guide_country_flag_overlay_icon_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_country_flag_frame_icon_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_portrait_frame_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_leader_name_text_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_country_flag_icon_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_country_name_text_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_politics_text_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_instruction_grid_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+			}
+
+			aotsm_path_guide_empty_instructions_text_visible = {
+				check_variable = { aotsm_path_guide_path = 0 }
+			}
+
+			aotsm_path_guide_empty_paths_text_visible = {
+				check_variable = { aotsm_path_guide_path = 0 }
+			}
+
+			aotsm_path_guide_friedrich_iii_portrait_visible = {
+				check_variable = { aotsm_path_guide_country = 1 }
+				check_variable = { aotsm_path_guide_path = 5 }
+			}
+
+			aotsm_path_guide_portrait_visible = {
+				check_variable = { aotsm_path_guide_path > 0 }
+
+				NOT = {
+					AND = {
+						check_variable = { aotsm_path_guide_country = 1 }
+						check_variable = { aotsm_path_guide_path = 5 }
+					}
+				}
+			}
+		}
+
+		effects = {
+			aotsm_path_guide_close_click = {
+				clr_country_flag = aotsm_path_guide_open_flag
+			}
+
+			aotsm_path_guide_country_entry_button_click = {
+				if = {
+					limit = { check_variable = { aotsm_path_guide_country_entry = 0 } }
+					aotsm_path_guide_select_current_country_effect = yes
+				}
+
+				else = {
+					set_variable = { aotsm_path_guide_country = aotsm_path_guide_country_entry }
+					aotsm_path_guide_refresh_paths_effect = yes
+				}
+			}
+
+			aotsm_path_guide_leader_entry_button_click = {
+				set_variable = { aotsm_path_guide_path = aotsm_path_guide_path_entry }
+				aotsm_path_guide_reset_instruction_scroll_effect = yes
+			}
+
+		}
+	}
+}
