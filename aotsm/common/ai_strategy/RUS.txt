@@ -1048,7 +1048,7 @@ RUS_war_witch_germany_when_pru_has_manpower = {
 		country_trigger = {
 			tag = PRU
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1086,7 +1086,7 @@ RUS_war_witch_germany_when_pru_no_manpower = {
 		country_trigger = {
 			tag = PRU
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1121,7 +1121,7 @@ RUS_war_witch_byzantium = {
 		country_trigger = {
 			tag = BYZ
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1156,7 +1156,7 @@ RUS_war_witch_scandinavia = {
 		country_trigger = {
 			tag = SCA
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1199,7 +1199,7 @@ RUS_other_great_war_ai_startegy = {
 	ai_strategy = {
 		type = antagonize
 		id = PLH
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1213,7 +1213,7 @@ RUS_other_great_war_ai_startegy = {
 		country_trigger = {
 			tag = PLH
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1237,7 +1237,7 @@ RUS_other_great_war_ai_startegy = {
 		country_trigger = {
 			tag = BLT
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1261,7 +1261,7 @@ RUS_other_great_war_ai_startegy = {
 		country_trigger = {
 			tag = WRT
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1285,7 +1285,7 @@ RUS_other_great_war_ai_startegy = {
 		country_trigger = {
 			tag = UKR
 		}
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1333,7 +1333,7 @@ RUS_has_war_with_SCA = {
 	ai_strategy = {
 		type = antagonize
 		id = SCA
-		value = 1000
+		value = 100
 	}
 	
 	ai_strategy = {
@@ -1755,4 +1755,895 @@ RUS_historical_ai_late_war_with_byz = {
         manual_attack = yes # точечные атаки, если нет, то ИИ не будет совершать никаких отдельных атак, кроме батлплана (да да ИИ тоже умеет ручками)
     }
 	
+}
+
+RUS_gw_defensive_fronts = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			has_war_with = RUS
+		}
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_control
+		tag = PRU
+		priority = 101
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+
+}
+
+RUS_gw_counterattack_germany = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = PRU
+		PRU = {
+			has_manpower < 100000
+		}
+		has_equipment = {
+			infantry_equipment > 2000
+		}
+		has_equipment = {
+			artillery_equipment > 200
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = PRU
+		priority = 110
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+
+}
+
+RUS_gw_counterattack_romea = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		OR = {
+			PRU = {
+				has_capitulated = yes
+			}
+			PRU = {
+				surrender_progress > 0.4
+			}
+		}
+		BYZ = {
+			has_manpower < 100000
+		}
+		has_equipment = {
+			infantry_equipment > 1000
+		}
+		has_equipment = {
+			artillery_equipment > 100
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = BYZ
+		priority = 120
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_control
+		tag = ARM
+		priority = 120
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = no
+	}
+
+}
+
+RUS_gw_rear_forts_234 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		234 = {
+			is_controlled_by = RUS
+		}
+		234 = {
+			any_province_building_level = {
+				province = {
+					id = 3734
+				}
+				building = bunker
+				level < 3
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = bunker
+		target = 3734
+		value = 80
+	}
+
+}
+
+RUS_gw_rear_forts_218 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		218 = {
+			is_controlled_by = RUS
+		}
+		218 = {
+			any_province_building_level = {
+				province = {
+					id = 9417
+				}
+				building = bunker
+				level < 3
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = bunker
+		target = 9417
+		value = 80
+	}
+
+}
+
+RUS_gw_rear_forts_236 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		236 = {
+			is_controlled_by = RUS
+		}
+		236 = {
+			any_province_building_level = {
+				province = {
+					id = 9753
+				}
+				building = bunker
+				level < 3
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = bunker
+		target = 9753
+		value = 80
+	}
+
+}
+
+RUS_gw_caucasus_fallback = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		OR = {
+			NOT = {
+				has_full_control_of_state = 234
+			}
+			NOT = {
+				has_full_control_of_state = 232
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.06
+		order_id = 71
+		states = {
+			218
+			236
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+# Russia is capped at 250 divisions; reserve ratios target roughly 3-5 divisions.
+RUS_black_sea_coast_reserve_0 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 0
+		num_divisions < 30
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.15
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_coast_reserve_1 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 29
+		num_divisions < 50
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.1
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_coast_reserve_2 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 49
+		num_divisions < 80
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.06
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_coast_reserve_3 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 79
+		num_divisions < 125
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.04
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_coast_reserve_4 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 124
+		num_divisions < 167
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.03
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_coast_reserve_5 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war = yes
+		# Release the coastal reserve during a domestic crisis or after securing the opposite coast.
+		surrender_progress < 0.1
+		BYZ = {
+			has_capitulated = no
+		}
+		NOT = {
+			OR = {
+				has_full_control_of_state = 77
+				has_full_control_of_state = 211
+				has_full_control_of_state = 356
+				has_full_control_of_state = 355
+				has_full_control_of_state = 354
+			}
+		}
+		num_divisions > 166
+		num_divisions < 251
+		OR = {
+			137 = {
+				is_controlled_by = RUS
+			}
+			234 = {
+				is_controlled_by = RUS
+			}
+			218 = {
+				is_controlled_by = RUS
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.02
+		order_id = 72
+		states = {
+			137
+			234
+			218
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_landings = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		has_full_control_of_state = 137
+		controls_province = 3686
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = BYZ
+		value = 40
+	}
+
+	ai_strategy = {
+		type = naval_invasion_support_priority
+		id = 30
+		value = 150
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 77
+		value = 30
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 211
+		value = 30
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 356
+		value = 30
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 355
+		value = 30
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 354
+		value = 30
+	}
+
+	ai_strategy = {
+		type = front_control
+		state_trigger = {
+			is_controlled_by = BYZ
+			NOT = {
+				OR = {
+					state = 77
+					state = 211
+					state = 356
+					state = 355
+					state = 354
+				}
+			}
+		}
+		priority = 100
+		ordertype = invasion
+		execute_order = no
+	}
+
+}
+
+RUS_no_romean_landings_without_crimea = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		NOT = {
+			has_full_control_of_state = 137
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = BYZ
+		value = -100
+	}
+
+}
+
+RUS_black_sea_bridgehead_77 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		77 = {
+			is_controlled_by = RUS
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 77
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 77
+		value = 50
+	}
+
+}
+
+RUS_black_sea_bridgehead_211 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		211 = {
+			is_controlled_by = RUS
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 211
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 211
+		value = 50
+	}
+
+}
+
+RUS_black_sea_bridgehead_356 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		356 = {
+			is_controlled_by = RUS
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 356
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 356
+		value = 50
+	}
+
+}
+
+RUS_black_sea_bridgehead_355 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		355 = {
+			is_controlled_by = RUS
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 355
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 355
+		value = 50
+	}
+
+}
+
+RUS_black_sea_bridgehead_354 = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = BYZ
+		354 = {
+			is_controlled_by = RUS
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 354
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 354
+		value = 50
+	}
+
+}
+
+RUS_gw_western_fallback_reserve = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_war_with = PRU
+		OR = {
+			NOT = {
+				has_full_control_of_state = 204
+			}
+			NOT = {
+				has_full_control_of_state = 205
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.06
+		order_id = 75
+		states = {
+			206
+			207
+			209
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+RUS_black_sea_only_invasions = {
+	allowed = {
+		original_tag = RUS
+	}
+
+	enable = {
+		has_global_flag = firts_world_war
+		has_war_with = BYZ
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			NOT = {
+				tag = BYZ
+			}
+		}
+		priority = 150
+		ordertype = invasion
+		execute_order = no
+	}
+
 }

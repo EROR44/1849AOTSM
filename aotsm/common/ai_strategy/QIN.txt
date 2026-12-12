@@ -1,34 +1,275 @@
-QIN_crush_tpn_uprising = {
+# Infantry modernisation. These weights supplement the common production strategy.
+QIN_land_army_modernisation = {
 	allowed = {
 		original_tag = QIN
 	}
+
 	enable = {
-		has_war_with = TPN
+		always = yes
 	}
+
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
-		type = antagonize
-		id = TPN
-		value = 1000
+		type = role_ratio
+		id = infantry
+		value = 120
 	}
-	
-	ai_strategy = { 
+
+	ai_strategy = {
+		type = role_ratio
+		id = garrison
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = cavalry
+		value = 10
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = -100
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = -100
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = mechanized
+		value = -100
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 120
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 10
+	}
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = support_equipment
+		value = 25
+	}
+}
+
+QIN_defend_against_JAP = {
+	allowed = {
+		original_tag = QIN
+	}
+
+	enable = {
+		has_war_with = JAP
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
 		type = front_unit_request
 		country_trigger = {
-			tag = TPN
+			tag = JAP
 		}
-		value = 1000
+		value = 35
 	}
-	
+
 	ai_strategy = {
-        type = front_control
-        tag = "TPN"
-        priority = 10
-        ordertype = front # front or invasion
-        execution_type = rush # one of careful balanced rush rush_weak (осторожно, сбалансированно, агрессивно, прорыв)
-        execute_order = yes 
-        manual_attack = yes 
-    }
-	
+		type = front_control
+		tag = "JAP"
+		priority = 10
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+# Apply the same cautious orders to every scripted Chinese uprising.
+QIN_suppress_internal_uprisings = {
+	allowed = {
+		original_tag = QIN
+	}
+
+	enable = {
+		OR = {
+			has_war_with = TPN
+			has_war_with = NYN
+			has_war_with = DNG
+			has_war_with = DJH
+			has_war_with = KSG
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			OR = {
+				tag = TPN
+				tag = NYN
+				tag = DNG
+				tag = DJH
+				tag = KSG
+			}
+		}
+		value = 35
+	}
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			OR = {
+				tag = TPN
+				tag = NYN
+				tag = DNG
+				tag = DJH
+				tag = KSG
+			}
+		}
+		priority = 10
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+}
+
+# A bounded mainland coastal reserve; active in peace and during internal wars.
+QIN_ready_to_defend_naval_landings = {
+	allowed = {
+		original_tag = QIN
+	}
+
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+			is_controlled_by = ROOT
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = 25
+	}
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 2
+		ratio = 0.1
+		states = {
+			408 # Haishenwai
+			409 # Boli
+			592 # Guangzhou
+			593 # Guangdong
+			595 # Fujian
+			596 # Zhejiang
+			597 # Shandong
+			609 # Eastern Hebei
+			716 # Liaodong
+			729 # Aomen
+			743 # Qingdao
+			972 # Shanghai
+			973 # Fuzhou
+		}
+		subtract_invasions_from_need = yes
+		subtract_fronts_from_need = yes
+	}
+}
+
+# Reinforce threatened ports without increasing the reserve for each enemy.
+QIN_coastal_defence_at_war = {
+	allowed = {
+		original_tag = QIN
+	}
+
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+			is_controlled_by = ROOT
+		}
+		any_enemy_country = {
+			NOT = {
+				OR = {
+					tag = TPN
+					tag = NYN
+					tag = DNG
+					tag = DJH
+					tag = KSG
+				}
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = 25
+	}
+
+	ai_strategy = {
+		type = garrison_reinforcement_priority
+		value = 25
+	}
+}
+
+# Reallocate available divisions towards a hostile coastal bridgehead.
+QIN_respond_to_naval_landings = {
+	allowed = {
+		original_tag = QIN
+	}
+
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+			NOT = { is_fully_controlled_by = ROOT }
+		}
+		any_enemy_country = {
+			NOT = {
+				OR = {
+					tag = TPN
+					tag = NYN
+					tag = DNG
+					tag = DJH
+					tag = KSG
+				}
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			NOT = {
+				OR = {
+					tag = TPN
+					tag = NYN
+					tag = DNG
+					tag = DJH
+					tag = KSG
+				}
+			}
+		}
+		state_trigger = {
+			is_owned_by = QIN
+			is_coastal = yes
+		}
+		value = 100
+	}
 }
