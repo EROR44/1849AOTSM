@@ -1,38 +1,103 @@
-suppression_QIN = {
-
+infantry_QIN = {
 	available_for = {
 		QIN
 	}
 
-	role = suppression
+	role = infantry
 
 	upgrade_prio = {
-		base = 0.5
-
-		modifier = {
-			factor = 20
-			has_war = yes
-		}
-
+		base = 10
 	}
 
-	suppression_QIN_default = {
-
-		reinforce_prio = 0
-		custom_icon = 13
-
+	infantry_early_QIN = {
 		upgrade_prio = {
-			base = 2
+			base = 1
 		}
 
 		target_template = {
-
 			support = {
-				military_police = 1
+				engineer = 1
+				recon = 1
 			}
 
 			regiments = {
-				cavalry = 9
+				infantry = 6
+				artillery_brigade = 1
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = infantry_modern_QIN
+		target_min_match = 0.8
+	}
+
+	infantry_modern_QIN = {
+		upgrade_prio = {
+			base = 10
+
+			modifier = {
+				factor = 0
+				NOT = {
+					has_completed_focus = QIN_end_step_of_army_modernization
+				}
+			}
+
+			modifier = {
+				factor = 0
+				NOT = {
+					has_equipment = { infantry_equipment > 0 }
+					has_equipment = { artillery_equipment > 0 }
+					has_equipment = { support_equipment > 0 }
+				}
+			}
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 0 }
+			has_equipment = { artillery_equipment > 0 }
+			has_equipment = { support_equipment > 0 }
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+			}
+
+			regiments = {
+				infantry = 9
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+garrison_QIN = {
+	available_for = {
+		QIN
+	}
+
+	role = garrison
+
+	upgrade_prio = {
+		base = 2
+	}
+
+	garrison_default_QIN = {
+		reinforce_prio = 0
+		custom_icon = 7
+
+		upgrade_prio = {
+			base = 1
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+			}
+
+			regiments = {
+				infantry = 6
 			}
 		}
 	}
