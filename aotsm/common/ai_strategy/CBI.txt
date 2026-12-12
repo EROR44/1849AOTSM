@@ -270,13 +270,13 @@ CBI_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 50
+		value = 25
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 50
+		value = 100
 	}
 
 	ai_strategy = {
@@ -428,7 +428,6 @@ CBI_unit_production = {
 		value = 1
 	}
 }
-
 
 CBI_area_priority = {
 	
@@ -608,12 +607,6 @@ prepare_for_great_war = {
 	}
 
 	ai_strategy = {
-		type = build_army
-		id = armor
-		value = 40
-	}
-	
-	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
 		value = 30 
@@ -658,7 +651,6 @@ britain_has_war_witch_germany = {
 	
 }
 
-
 britain_has_war_witch_scandinavy = {
 
 	allowed = {
@@ -685,122 +677,120 @@ britain_has_war_witch_scandinavy = {
 }
 
 britain_help_continental_france = {
-
 	allowed = {
 		original_tag = CBI
 	}
-	
+
 	enable = {
+		NOT = {
+			CBI_home_islands_under_attack = yes
+		}
+		has_war = yes
 		is_in_faction_with = FRR
-	}
-	
-	abort = {
-		OR = {
-			NOT = { is_in_faction_with = FRR }
-			any_owned_state = { is_core_of = CBI NOT = { is_controlled_by = CBI } }
+		FRR = {
+			has_capitulated = no
+			has_war = yes
+		}
+		any_enemy_country = {
+			has_war_with = FRR
 		}
 	}
-	
+
+	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = "FRR"
 		value = 100
 	}
-	
+
 }
 
 britain_help_russian_front = {
-
 	allowed = {
 		original_tag = CBI
 	}
-	
+
 	enable = {
+		NOT = {
+			CBI_home_islands_under_attack = yes
+		}
+		has_war = yes
 		is_in_faction_with = RUS
-	}
-	
-	abort = {
-		OR = {
-			NOT = { is_in_faction_with = RUS }
-			any_owned_state = { is_core_of = CBI NOT = { is_controlled_by = CBI } }
+		any_enemy_country = {
+			has_war_with = RUS
+		}
+		RUS = {
+			has_capitulated = no
 		}
 	}
-	
+
+	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = "RUS"
 		value = 125
 	}
+
 }
 
 britain_home_is_safe = {
-
 	allowed = {
 		original_tag = CBI
 	}
-	
+
 	enable = {
-		all_owned_state = { 
-			is_core_of = CBI 
-			is_controlled_by = CBI
+		NOT = {
+			CBI_home_islands_under_attack = yes
 		}
 	}
-	
+
 	abort_when_not_enabled = yes
-	
-	ai_strategy = { 
+	ai_strategy = {
 		type = garrison
 		value = 5
 	}
-	
+
 }
 
 britain_defaulte_core_defence = {
-
 	allowed = {
 		original_tag = CBI
 	}
-	
+
 	enable = {
-		any_owned_state = { 
-			is_core_of = CBI 
-			NOT = { 
-				is_controlled_by = CBI
-			}
-		}
+		CBI_home_islands_under_attack = yes
 	}
-	
+
 	abort_when_not_enabled = yes
-	
-	ai_strategy = { 
+	ai_strategy = {
 		type = garrison
 		value = 50
 	}
-	
+
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = NEN
 		value = -100
 	}
-	
+
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = BRI
 		value = 100
 	}
-	
+
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = WAL
 		value = 100
 	}
-	
+
 	ai_strategy = {
 		type = force_defend_ally_borders
 		id = SCO
 		value = 100
 	}
-	
+
 }
 
 ignor_colony_front_line = {
@@ -898,4 +888,431 @@ ready_to_war = {
 		value = 100
 	}
 	
+}
+
+CBI_industrial_armored_production = {
+	allowed = {
+		original_tag = CBI
+	}
+	enable = {
+		num_of_military_factories > 79
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 10
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 10
+	}
+}
+
+CBI_enemy_armor_response = {
+	allowed = {
+		original_tag = CBI
+	}
+	enable = {
+		has_war = yes
+		any_enemy_country = {
+			# At least ten armored divisions in one current enemy's army.
+			has_army_size = {
+				size > 9
+				type = armor
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 20
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 20
+	}
+}
+
+CBI_gw_rescue_france = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		is_in_faction_with = FRR
+		any_enemy_country = {
+			has_war_with = FRR
+		}
+		NOT = {
+			CBI_home_islands_under_attack = yes
+		}
+		FRR = {
+			has_capitulated = no
+			any_enemy_country = {
+				controls_province = 11506
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = FRR
+		value = 100
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FRR
+		}
+		value = 40
+	}
+
+}
+
+CBI_gw_home_emergency = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		CBI_home_islands_under_attack = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = FRR
+		value = 100
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = RUS
+		value = 100
+	}
+
+	ai_strategy = {
+		type = garrison
+		value = 150
+	}
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.5
+		order_id = 73
+		states = {
+			119
+			120
+			121
+			122
+			123
+			125
+			126
+			127
+			128
+			129
+			130
+			131
+			132
+			133
+			134
+			135
+			136
+			338
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
+}
+
+CBI_gw_landing_support = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		NOT = {
+			CBI_home_islands_under_attack = yes
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 50
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		area = europe
+		value = 30
+	}
+
+}
+
+CBI_gw_bridgehead_14 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		14 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 14
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 14
+		value = 50
+	}
+
+}
+
+CBI_gw_bridgehead_15 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		15 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 15
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 15
+		value = 50
+	}
+
+}
+
+CBI_gw_bridgehead_29 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		29 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 29
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 29
+		value = 50
+	}
+
+}
+
+CBI_gw_bridgehead_23 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		23 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 23
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 23
+		value = 50
+	}
+
+}
+
+CBI_gw_bridgehead_21 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		21 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 21
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 21
+		value = 50
+	}
+
+}
+
+CBI_gw_bridgehead_22 = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		22 = {
+			is_controlled_by = CBI
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 22
+		priority = 130
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 22
+		value = 50
+	}
+
+}
+
+CBI_gw_cancel_new_landings_at_home_crisis = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		CBI_home_islands_under_attack = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			has_war_with = CBI
+		}
+		priority = 150
+		ordertype = invasion
+		execute_order = no
+	}
+
+}
+
+CBI_gw_home_reserve = {
+	allowed = {
+		original_tag = CBI
+	}
+
+	enable = {
+		has_war = yes
+		NOT = {
+			CBI_home_islands_under_attack = yes
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.1
+		order_id = 74
+		states = {
+			126
+			127
+			125
+			123
+			338
+			130
+		}
+		area = europe
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+
 }
