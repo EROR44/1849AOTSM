@@ -28,6 +28,21 @@ armored_FRR = {
 			}
 		}
 
+		enable = {
+			date > 1852.1.1
+			OR = {
+				has_tech = basic_light_tank
+				has_tech = basic_light_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -42,11 +57,10 @@ armored_FRR = {
 			}
 		}
 
-		replace_at_match = 0.4
+		replace_at_match = 0.9
 		replace_with = medium_armor_default_FRR
 		target_min_match = 0.5
 	}
-
 
 	heavy_armor_default_FRR = {
 
@@ -58,6 +72,19 @@ armored_FRR = {
 			}
 		}
 
+		enable = {
+			date > 1852.1.1
+			OR = {
+				has_tech = basic_heavy_tank
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -67,15 +94,16 @@ armored_FRR = {
 				maintenance_company = 1
 			}
 
+			regimental_support = {
+				field_guns = 1
+			}
+
 			regiments = {
 				heavy_armor = 6
 				infantry = 3
 			}
 		}
 
-		replace_at_match = 0.4
-		replace_with = modern_armor_default_FRR
-		target_min_match = 0.5
 	}
 
 	medium_armor_default_FRR = {
@@ -90,6 +118,20 @@ armored_FRR = {
 					has_tech = basic_medium_tank_chassis
 				}
 			}
+		}
+
+		enable = {
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
 		}
 
 		target_template = {
@@ -108,7 +150,7 @@ armored_FRR = {
 			}
 		}
 
-		replace_at_match = 0.7
+		replace_at_match = 0.9
 		replace_with = medium_armor_2_FRR
 		target_min_match = 0.5
 	}
@@ -129,6 +171,20 @@ armored_FRR = {
 			}
 		}
 
+		enable = {
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -145,42 +201,8 @@ armored_FRR = {
 			}
 		}
 
-		replace_at_match = 0.7
-		replace_with = modern_armor_default_FRR
-		target_min_match = 0.5
 	}
 
-
-	modern_armor_default_FRR = {
-
-		upgrade_prio = {
-			base = 2
-
-			modifier = {
-				factor = 3
-				OR = {
-					has_tech = main_battle_tank
-				}
-			}
-		}
-
-		target_template = {
-
-			support = {
-				engineer = 1
-				mot_recon = 1
-				maintenance_company = 1
-				logistics_company = 1
-			}
-
-			regiments = {
-				modern_armor = 4
-				mechanized = 4
-				medium_sp_artillery_brigade = 2
-			}
-		}
-
-	}
 }
 
 infantry_FRR = {
@@ -198,103 +220,101 @@ infantry_FRR = {
 	infantry_default_FRR = {
 
 		upgrade_prio = {
-			base = 10
+			base = 6
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
 		}
 
 		target_template = {
-
 			support = {
 				engineer = 1
-				artillery_brigade = 1
+				recon = 1
+			}
+
+			regimental_support = {
+				field_guns = 3
 			}
 
 			regiments = {
-				infantry = 12
-				artillery_brigade = 2
+				infantry = 9
 			}
 		}
 
-		replace_at_match = 0.3
+		replace_at_match = 0.9
 		replace_with = infantry_improved_FRR
-		target_min_match = 0.25
+		target_min_match = 0.5
 	}
 
 	infantry_improved_FRR = {
 
 		upgrade_prio = {
-			base = 2
+			base = 6
+		}
 
-			modifier = {
-				factor = 0
-				date < 1851.1.1
-			}
+		enable = {
+			date > 1851.1.1
+		}
 
-			modifier = {
-				factor = 40	
-				date > 1851.1.1
-			}
-			
-			modifier = {
-				factor = 90
-				has_war = yes
-				date > 1851.1.1
-			}
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
 		}
 
 		target_template = {
-
 			support = {
 				engineer = 1
 				recon = 1
-				#field_hospital = 1
+				artillery = 1
 				anti_tank = 1
-				#anti_air = 1
-				#artillery_brigade = 1
+			}
+
+			regimental_support = {
+				field_guns = 3
 			}
 
 			regiments = {
-				infantry = 12
-				artillery_brigade = 3
+				infantry = 9
 			}
 		}
+
+		replace_at_match = 0.9
+		replace_with = infantry_improved_2_FRR
+		target_min_match = 0.5
 	}
 
 	infantry_improved_2_FRR = {
 
 		upgrade_prio = {
-			base = 2
+			base = 6
+		}
 
-			modifier = {
-				factor = 0
-				date < 1853.1.1
-			}
+		enable = {
+			date > 1853.1.1
+		}
 
-			modifier = {
-				factor = 50		
-				date > 1853.1.1
-			}
-			
-			modifier = {
-				factor = 200
-				has_war = yes
-				date > 1853.1.1
-			}
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
 		}
 
 		target_template = {
-
 			support = {
 				engineer = 1
 				recon = 1
-				field_hospital = 1
+				artillery = 1
 				anti_tank = 1
-				#anti_air = 1
-				#artillery_brigade = 1
+				field_hospital = 1
+			}
+
+			regimental_support = {
+				field_guns = 4
 			}
 
 			regiments = {
-				infantry = 14
-				artillery_brigade = 3
+				infantry = 12
 			}
 		}
 	}
@@ -330,6 +350,15 @@ mountaineers_FRR = {
 			}
 		}
 
+		enable = {
+			has_tech = tech_mountaineers
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -337,6 +366,10 @@ mountaineers_FRR = {
 				artillery = 1
 				anti_tank = 1
 				logistics_company = 1
+			}
+
+			regimental_support = {
+				field_guns = 3
 			}
 
 			regiments = {
@@ -347,51 +380,6 @@ mountaineers_FRR = {
 
 	}
 }
-
-marines_FRR = {
-
-	available_for = {
-		FRR
-	}
-
-	role = marines
-
-	upgrade_prio = {
-		base = 2
-
-		modifier = {
-			factor = 0
-			NOT = {
-				has_tech = marines
-			}
-		}
-	}
-
-	marine_default_FRR = {
-
-		upgrade_prio = {
-			base = 2
-
-			modifier = {
-				factor = 5
-				has_tech = marines
-			}
-		}
-		target_template = {
-
-			support = {
-				recon = 1
-				logistics_company = 1
-			}
-
-			regiments = {
-				marine = 9
-			}
-		}
-
-	}
-}
-
 
 garrison_FRR = {
 
@@ -431,7 +419,6 @@ garrison_FRR = {
 		}
 	}
 }
-
 
 anti_armor_FRR = {
 
@@ -481,6 +468,16 @@ anti_armor_FRR = {
 			}
 		}
 
+		enable = {
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -522,6 +519,20 @@ anti_armor_FRR = {
 			}
 		}
 
+		enable = {
+			OR = {
+				has_tech = basic_light_td
+				has_tech = basic_light_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -537,7 +548,7 @@ anti_armor_FRR = {
 			}
 		}
 
-		replace_at_match = 0.4
+		replace_at_match = 0.9
 		replace_with = medium_armor_anti_armor_FRR
 		target_min_match = 0.5
 	}
@@ -567,6 +578,20 @@ anti_armor_FRR = {
 			}
 		}
 
+		enable = {
+			OR = {
+				has_tech = basic_medium_td
+				has_tech = basic_medium_tank_chassis
+			}
+			has_tech = mechanised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 
 			support = {
@@ -585,7 +610,6 @@ anti_armor_FRR = {
 		}
 	}
 }
-
 
 	# REGIMENTS:
 	#infantry
@@ -620,3 +644,60 @@ anti_armor_FRR = {
 	#military_police
 	#light_sp_anti_air_brigade
 	#light_sp_artillery_brigade
+
+marines_FRR = {
+
+	available_for = {
+		FRR
+	}
+
+	role = marines
+
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = marines
+			}
+		}
+	}
+
+	marine_default_FRR = {
+
+		upgrade_prio = {
+			base = 2
+
+			modifier = {
+				factor = 5
+				has_tech = marines
+			}
+		}
+		enable = {
+			has_tech = marines
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
+		target_template = {
+
+			support = {
+				recon = 1
+				logistics_company = 1
+			}
+
+			regimental_support = {
+				field_guns = 3
+			}
+
+			regiments = {
+				marine = 9
+			}
+		}
+
+	}
+}
