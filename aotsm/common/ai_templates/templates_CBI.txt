@@ -23,13 +23,7 @@ armor_CBI = {
 				has_tech = basic_medium_tank_chassis
 			}
 		}
-		
-		modifier = {
-			factor = 5
-			OR = {
-				has_tech = main_battle_tank
-			}
-		}
+
 	}
 	
 	light_armor_default_CBI = {
@@ -37,7 +31,21 @@ armor_CBI = {
 		upgrade_prio = {
 			base = 5
 		}
-		
+
+		enable = {
+			OR = {
+				has_tech = basic_light_tank
+				has_tech = basic_light_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 			
 			support = {
@@ -52,16 +60,29 @@ armor_CBI = {
 			}
 		}
 		
-		replace_at_match = 0.2
+		replace_at_match = 0.9
 		replace_with = medium_armor_default_CBI
-		target_min_match = 0.25
+		target_min_match = 0.5
 	}
-
 
 	heavy_armor_default_CBI = {
 	
 		upgrade_prio = {
 			base = 1
+		}
+
+		enable = {
+			OR = {
+				has_tech = basic_heavy_tank
+				has_tech = basic_heavy_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
 		}
 
 		target_template = {
@@ -79,14 +100,10 @@ armor_CBI = {
 			}
 		}
 		
-		replace_at_match = 0.2
-		replace_with = modern_armor_default_CBI
-		target_min_match = 0.25
 	}
 
 	medium_armor_default_CBI = {
-	
-		
+
 		upgrade_prio = {
 			base = 5
 
@@ -108,6 +125,27 @@ armor_CBI = {
 			}
 		}
 
+		enable = {
+			NOT = {
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+				}
+			}
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 			
 			support = {
@@ -123,14 +161,13 @@ armor_CBI = {
 			}
 		}
 
-		replace_at_match = 0.2
+		replace_at_match = 0.9
 		replace_with = medium_armor_2_CBI
-		target_min_match = 0.25
+		target_min_match = 0.5
 	}
 
 	medium_armor_2_CBI = {
-	
-		
+
 		upgrade_prio = {
 			base = 2
 
@@ -149,6 +186,28 @@ armor_CBI = {
 			}
 		}
 
+		enable = {
+			date > 1852.1.1
+			NOT = {
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+				}
+			}
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+			has_tech = motorised_infantry
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+			has_equipment = { motorized_equipment > 100 }
+		}
+
 		target_template = {
 			
 			support = {
@@ -164,48 +223,8 @@ armor_CBI = {
 			}
 		}
 
-		replace_at_match = 0.2
-		replace_with = modern_armor_default_CBI
-		target_min_match = 0.25
 	}
 
-	modern_armor_default_CBI = {
-	
-		upgrade_prio = {
-			base = 5
-
-			modifier = {
-				factor = 20
-				OR = {
-					has_tech = main_battle_tank
-				}
-			}
-			
-			modifier = {
-				factor = 0 
-				OR = {
-					tag = WAL
-					tag = SCO
-					tag = BRI
-				}
-			}
-		}
-
-		target_template = {
-			
-			support = {
-				engineer = 1
-				recon = 1
-				maintenance_company = 1
-				logistics_company = 1
-			}
-			
-			regiments = {
-				modern_armor = 8
-				mechanized = 4
-			}
-		}
-	}
 }
 
 infantry_CBI = {
@@ -222,8 +241,7 @@ infantry_CBI = {
 	}
 	
 	role = infantry
-	
-	
+
 	upgrade_prio = {
 		base = 2
 	}
@@ -231,120 +249,134 @@ infantry_CBI = {
 	infantry_default_CBI = {
 	
 		upgrade_prio = {
-			base = 62
+			base = 6
 		}
 		
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-			
 			support = {
 				engineer = 1
 				artillery = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 2
+			}
+
 			regiments = {
 				infantry = 9
 			}
 		}
 		
-		replace_at_match = 0.2
+		replace_at_match = 0.9
 		replace_with = infantry_CBI_1
-		target_min_match = 0.25
+		target_min_match = 0.5
 		
 	}
 	
 	infantry_CBI_1 = {
 	
 		upgrade_prio = {
-			base = 125
+			base = 6
+		}
 
-			modifier = {
-				factor = 5
-				date > 1851.1.1
-			}
-			
-			modifier = {
-				factor = 0 
+		enable = {
+			NOT = {
 				OR = {
 					tag = WAL
 					tag = SCO
 					tag = BRI
 				}
 			}
+			date > 1851.1.1
 		}
-		
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-		
 			support = {
 				engineer = 1
 				artillery = 1
 				recon = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 3
+			}
+
 			regiments = {
-				infantry = 10
-				artillery_brigade = 2
+				infantry = 9
+				artillery_brigade = 1
 			}
 		}
 		
-		replace_at_match = 0.2
+		replace_at_match = 0.9
 		replace_with = infantry_CBI_2
-		target_min_match = 0.25
+		target_min_match = 0.5
 		
 	}
 	
 	infantry_CBI_2 = {
 	
 		upgrade_prio = {
-			base = 250
+			base = 6
+		}
 
-			modifier = {
-				factor = 5
-				date > 1852.1.1
-			}
-			
-			modifier = {
-				factor = 0 
+		enable = {
+			NOT = {
 				OR = {
 					tag = WAL
 					tag = SCO
 					tag = BRI
 				}
 			}
+			date > 1852.1.1
 		}
-		
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-			
 			support = {
 				engineer = 1
 				artillery = 1
 				recon = 1
 				logistics_company = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 3
+			}
+
 			regiments = {
-				infantry = 12
+				infantry = 9
 				artillery_brigade = 2
 			}
 		}
 		
-		replace_at_match = 0.2
+		replace_at_match = 0.9
 		replace_with = infantry_CBI_3
-		target_min_match = 0.25
+		target_min_match = 0.5
 		
 	}
 	
 	infantry_CBI_3 = {
 	
 		upgrade_prio = {
-			base = 500
+			base = 6
+		}
 
-			modifier = {
-				factor = 5
-				date > 1853.1.1
-			}
-			
-			modifier = {
-				factor = 0 
+		enable = {
+			NOT = {
 				OR = {
 					tag = WAL
 					tag = SCO
@@ -353,20 +385,29 @@ infantry_CBI = {
 					tag = BAS
 				}
 			}
+			date > 1853.1.1
 		}
-		
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
-			
 			support = {
 				engineer = 1
 				artillery = 1
 				recon = 1
 				logistics_company = 1
 			}
-			
+
+			regimental_support = {
+				field_guns = 4
+			}
+
 			regiments = {
-				infantry = 14
-				artillery_brigade = 4
+				infantry = 12
+				artillery_brigade = 2
 			}
 		}
 		
@@ -406,6 +447,15 @@ mountaineers_CBI = {
 			base = 5
 		}
 
+		enable = {
+			has_tech = tech_mountaineers
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
 		target_template = {
 			
 			support = {
@@ -415,133 +465,13 @@ mountaineers_CBI = {
 				logistics_company = 1
 			}
 			
+			regimental_support = {
+				field_guns = 3
+			}
+
 			regiments = {
 				mountaineers = 8
 				artillery_brigade = 2
-			}
-		}
-	}
-}
-
-marines_CBI = {
-
-	available_for = {
-		CBI
-		BRI
-		WAL
-		SCO
-		IRE
-		NEN
-		OIC
-		BAS
-	}
-	
-	role = marines
-	
-	upgrade_prio = {
-		base = 2
-
-		modifier = {
-			factor = 0
-			NOT = {
-				has_tech = marines
-			}
-		}
-	}
-
-	marine_default_CBI = {
-	
-		upgrade_prio = {
-			base = 2
-		}
-
-		target_template = {
-			
-			support = {
-				recon = 1
-				engineer = 1
-			}
-			
-			regiments = {
-				marine = 6
-			}
-		}
-		
-		replace_at_match = 0.2
-		replace_with = marine_CBI_1
-		target_min_match = 0.25
-	}
-	
-	marine_CBI_1 = {
-	
-		upgrade_prio = {
-			base = 5
-			modifier = {
-				factor = 2
-				date > 1851.1.1
-			}
-			
-			modifier = {
-				factor = 0 
-				OR = {
-					tag = WAL
-					tag = SCO
-					tag = BRI
-					tag = IRE
-					tag = BAS
-				}
-			}
-		}
-
-		target_template = {
-			
-			support = {
-				recon = 1
-				engineer = 1
-				logistics_company = 1
-			}
-			
-			regiments = {
-				marine = 8
-			}
-		}
-		
-		replace_at_match = 0.2
-		replace_with = marine_CBI_2
-		target_min_match = 0.25
-	}
-	
-	marine_CBI_2 = {
-	
-		upgrade_prio = {
-			base = 10
-			modifier = {
-				factor = 2
-				date > 1852.1.1
-			}
-			
-			modifier = {
-				factor = 0 
-				OR = {
-					tag = WAL
-					tag = SCO
-					tag = BRI
-					tag = IRE
-					tag = BAS
-				}
-			}
-		}
-
-		target_template = {
-			
-			support = {
-				recon = 1
-				engineer = 1
-				logistics_company = 1
-			}
-			
-			regiments = {
-				marine = 12
 			}
 		}
 	}
@@ -559,9 +489,9 @@ garrison_CBI = {
 		OIC
 		BAS
 	}
-	
+
 	role = garrison
-	
+
 	upgrade_prio = {
 		base = 80
 
@@ -570,23 +500,22 @@ garrison_CBI = {
 			ai_has_role_template = garrison
 		}
 	}
-	
+
 	garrison_CBI = {
-	
+
 		upgrade_prio = {
 			base = 2
 		}
-		
+
 		reinforce_prio = 0
 		custom_icon = 7
-		
-		
+
 		target_template = {
-			
+
 			support = {
 				engineer = 1
 			}
-			
+
 			regiments = {
 				infantry = 10
 			}
@@ -627,3 +556,186 @@ garrison_CBI = {
 	#military_police
 	#light_sp_anti_air_brigade
 	#light_sp_artillery_brigade
+
+marines_CBI = {
+
+	available_for = {
+		CBI
+		BRI
+		WAL
+		SCO
+		IRE
+		NEN
+		OIC
+		BAS
+	}
+	
+	role = marines
+	
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = marines
+			}
+		}
+	}
+
+	marine_default_CBI = {
+	
+		upgrade_prio = {
+			base = 2
+		}
+
+		enable = {
+			has_tech = marines
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
+		target_template = {
+			
+			support = {
+				recon = 1
+				engineer = 1
+			}
+			
+			regimental_support = {
+				field_guns = 2
+			}
+
+			regiments = {
+				marine = 6
+			}
+		}
+		
+		replace_at_match = 0.9
+		replace_with = marine_CBI_1
+		target_min_match = 0.5
+	}
+	
+	marine_CBI_1 = {
+	
+		upgrade_prio = {
+			base = 5
+			modifier = {
+				factor = 2
+				date > 1851.1.1
+			}
+			
+			modifier = {
+				factor = 0 
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+					tag = IRE
+					tag = BAS
+				}
+			}
+		}
+
+		enable = {
+			date > 1851.1.1
+			NOT = {
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+					tag = IRE
+					tag = BAS
+				}
+			}
+			has_tech = marines
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
+		target_template = {
+			
+			support = {
+				recon = 1
+				engineer = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				field_guns = 3
+			}
+
+			regiments = {
+				marine = 8
+			}
+		}
+		
+		replace_at_match = 0.9
+		replace_with = marine_CBI_2
+		target_min_match = 0.5
+	}
+	
+	marine_CBI_2 = {
+	
+		upgrade_prio = {
+			base = 10
+			modifier = {
+				factor = 2
+				date > 1852.1.1
+			}
+			
+			modifier = {
+				factor = 0 
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+					tag = IRE
+					tag = BAS
+				}
+			}
+		}
+
+		enable = {
+			date > 1852.1.1
+			NOT = {
+				OR = {
+					tag = WAL
+					tag = SCO
+					tag = BRI
+					tag = IRE
+					tag = BAS
+				}
+			}
+			has_tech = marines
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+
+		target_template = {
+			
+			support = {
+				recon = 1
+				engineer = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				field_guns = 4
+			}
+
+			regiments = {
+				marine = 12
+			}
+		}
+	}
+}
